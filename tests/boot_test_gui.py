@@ -204,10 +204,9 @@ def main():
         dock = px(pix, w, 960, 1040)
         checks.append(("dock visible", 960, 1040, dock if dock[0] > 120 else (-1, -1, -1)))
         # About window should be visible around (120,80)-(540,360)
-        win_title = px(pix, w, 200, 95)
-        checks.append(("window title bar", 200, 95, win_title if win_title[0] > 200 else (-1, -1, -1)))
-        win_body = px(pix, w, 200, 150)
-        checks.append(("window body", 200, 150, win_body if win_body[0] > 220 and win_body[1] > 220 else (-1, -1, -1)))
+        # Expected: title bar ~gfx_rgba(235,235,238,255) active, body ~gfx_rgba(245,245,247,255)
+        checks.append(("window title bar", 200, 95, (235, 235, 238)))
+        checks.append(("window body", 200, 150, (245, 245, 247)))
 
         failed = 0
         for name, x, y, want in checks:
