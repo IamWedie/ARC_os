@@ -5,7 +5,20 @@ cd /d "%~dp0.."
 
 set GCC=C:\msys64\ucrt64\bin\gcc.exe
 if not exist "%GCC%" (
-    echo ERROR: gcc not found at "%GCC%"
+    where gcc >nul 2>&1
+    if not errorlevel 1 (
+        for /f "delims=" %%i in ('where gcc 2^>nul') do (
+            set "GCC=%%i"
+            goto :gcc_found
+        )
+    )
+    for /d %%d in ("%LOCALAPPDATA%\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT*") do (
+        if exist "%%~fd\mingw64\bin\gcc.exe" set "GCC=%%~fd\mingw64\bin\gcc.exe"
+    )
+)
+:gcc_found
+if not exist "%GCC%" (
+    echo ERROR: gcc not found. Install MSYS2 UCRT64 gcc or WinLibs, or add gcc to PATH.
     exit /b 1
 )
 
