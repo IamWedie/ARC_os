@@ -440,10 +440,10 @@ Milestone status, risks, and hardware results are recorded in `tasks/`.
 
 | Tool | Version / Path | Notes |
 |------|----------------|-------|
-| Zig | 0.16.0 (`C:\Users\wadia\zig\ziglang\zig.exe`) | Freestanding x86_64 ELF compiler/linker |
+| Zig | 0.17.1 (0.16+ supported) | Freestanding x86_64 ELF compiler/linker; build auto-detects WinGet/PATH |
 | QEMU | 11.1.0 (`C:\Program Files\qemu\qemu-system-x86_64.exe`) | TCG boot/gate runs |
-| Python | 3.12.11 | Build and boot-test scripts |
-| GNU objcopy | MSYS2 UCRT64 Binutils (see build output) | Binary conversion / blob embedding |
+| Python | 3.12.x (3.12.10 verified) | Build and boot-test scripts; `build.bat`/tests auto-detect local install |
+| GNU objcopy | Binutils 2.47 (WinLibs/MSYS2) | Binary conversion / blob embedding; auto-detected |
 
 ---
 
